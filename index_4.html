@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Página Principal</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Poppins:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            background: #000;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+        }
+        
+        #roleta {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .spin-button {
+            display: block;
+            margin: 20px auto; /* Centraliza o botão e adiciona margem */
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 25px; /* Ajustado para um botão retangular */
+            width: 150px; /* Largura maior para o botão */
+            height: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        
+        .spin-button:hover {
+            transform: scale(1.05); /* Efeito de hover */
+        }
+        
+        .countdown-section {
+            text-align: center;
+            background: #000;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .time-box {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .time-box span {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .prizes {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .prizes h2 {
+            color: #000;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .prizes ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .prizes li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .share-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .whatsapp-button {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px;
+            font-weight: bold;
+        }
+        
+        .copy-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .terms {
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .spinning {
+            pointer-events: none;
+        }
+        
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+            animation-name: animatetop;
+            animation-duration: 0.4s
+        }
+        
+        /* Add Animation */
+        @-webkit-keyframes animatetop {
+            from {top:-300px; opacity:0} 
+            to {top:0; opacity:1}
+        }
+        
+        @keyframes animatetop {
+            from {top:-300px; opacity:0}
+            to {top:0; opacity:1}
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .wheel-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .countdown-timer {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <p>Tens 2 tentativas grátis para girar a roleta. Não custa nada, clique no botão girar!</p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <h1 style="color: #000; font-size: 2.5em; margin-bottom: 10px;">🎯 Tente a sua sorte! 🎯</h1>
+            <p style="font-size: 1.2em; color: #666;">Clique no botão e gire a roleta para ganhar prêmios!</p>
+        </div>
+        
+        <div class="wheel-container">
+            <img src="images/roleta.png" alt="Roleta" id="roleta">
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="spin-button" id="spinButton" onclick="girarRoleta()">🎲 GIRAR</button>
+        </div>
+        
+        <div class="countdown-section">
+            <p>⏳ <span id="countdown-message">Você tem tempo limitado para girar e garantir sua chance gratuita!</span></p>
+            <div class="countdown-timer">
+                <div class="time-box">
+                    <span id="minutes">02</span>
+                    <p>Minutos</p>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <p>Segundos</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <h2>Chegou sua vez de ganhar!</h2>
+            <ul style="text-align: left; max-width: 500px; margin: 0 auto;">
+                <li>• Para começar, basta apertar o botão dourado escrito <strong>GIRAR</strong>!</li>
+                <li>• 💡 <strong>Você tem 2 tentativas totalmente grátis!</strong></li>
+                <li>• A roleta está cheia de prêmios esperando por você!</li>
+            </ul>
+        </div>
+        
+        <div class="prizes">
+            <h2>🎁 Prêmios da Roleta da Sorte</h2>
+            <ul>
+                <li>✅ <strong>10 Meticais</strong> – Comece com sorte!</li>
+                <li>✅ <strong>100 Meticais</strong> – Já dá pra comemorar!</li>
+                <li>✅ <strong>500 Meticais</strong> – Subindo o nível!</li>
+                <li>✅ <strong>1.000 Meticais</strong> – Agora sim!</li>
+                <li>✅ <strong>5.000 Meticais</strong> – Sorte grande!</li>
+                <li>✅ <strong>10.000 Meticais</strong> – O prêmio dos sonhos! 💸</li>
+            </ul>
+        </div>
+        
+        <div class="share-section">
+            <h2>🔁 GANHE MAIS GIROS GRÁTIS!</h2>
+            <p>Compartilhe o site com seus amigos e familiares por WhatsApp, SMS, Telegram, ou redes sociais e ganhe <strong>+1 giro grátis</strong> a cada pessoa!</p>
+            <p>💬 Frase pronta para enviar:</p>
+            <button class="copy-button" onclick="copiarMensagem()">📋 Copiar mensagem</button>
+            <br>
+            <a href="https://api.whatsapp.com/send?text=Gire%20a%20roleta%20e%20ganhe%20at%C3%A9%2010.000%20Meticais%20gr%C3%A1tis!" class="whatsapp-button" target="_blank">📲 Compartilhar no WhatsApp</a>
+        </div>
+        
+        <div class="terms">
+            <h3><strong>Termos de Uso e Direitos Reservados</strong></h3>
+            <p><em>© 2025 apostasdemoz.site – Todos os direitos reservados.</em></p>
+            <p>A presente simulação interativa tem como principal finalidade o estímulo à participação em ofertas promocionais vinculadas a plataformas externas. Os valores exibidos na roleta não representam prêmios efetivamente creditáveis, estando sua disponibilização condicionada à conclusão de processos de adesão e validação por parte de terceiros. A exibição de montantes possui caráter meramente demonstrativo, sem constituição de obrigação por parte deste domínio ou seus parceiros comerciais.</p>
+            <p>Este conteúdo está protegido pelas normas de propriedade intelectual. A utilização indevida está sujeita às penalidades legais aplicáveis.</p>
+        </div>
+    </div>
+    
+    <!-- Audio -->
+    <audio id="roletaSom" src="audio/roleta.mp3" preload="auto"></audio>
+    <audio id="victorySom" src="audio/celebration.mp3" preload="auto"></audio>
+    
+    <!-- JavaScript -->
+    <script src="js/confetti.js"></script>
+    <script>
+        let tentativas = 2;
+        let girando = false;
+        let primeiraGirada = true; // Controla se é a primeira girada
+        
+        // Countdown timer
+        let timeLeft = 120; // 2 minutos
+        
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                document.getElementById('countdown-message').textContent = 'Tempo esgotado! Recarregue a página para tentar novamente.';
+                document.getElementById('spinButton').disabled = true;
+            }
+        }
+        
+        // Iniciar countdown
+        updateCountdown();
+        
+        function girarRoleta() {
+            if (girando || tentativas <= 0) return;
+            
+            girando = true;
+            tentativas--;
+            
+            const roleta = document.getElementById('roleta');
+            const button = document.getElementById('spinButton');
+            const som = document.getElementById('roletaSom');
+            
+            // Tocar som da roleta
+            som.currentTime = 0;
+            som.play().catch(e => console.log('Erro ao tocar som:', e));
+            
+            // Desabilitar botão
+            button.classList.add('spinning');
+            button.textContent = 'GIRANDO...';
+            
+            // Calcular rotação (múltiplos de 360 + ângulo aleatório)
+            const rotacoes = 5 + Math.random() * 5; // 5-10 voltas
+            const anguloFinal = Math.random() * 360;
+            const rotacaoTotal = (rotacoes * 360) + anguloFinal;
+            
+            // Aplicar rotação
+            roleta.style.transform = `rotate(${rotacaoTotal}deg)`;
+            
+            // Após a animação
+            setTimeout(() => {
+                if (primeiraGirada) {
+                    // Primeira girada sempre mostra "Não foi dessa vez!"
+                    const negativeModal = document.getElementById("negativeResultModal");
+                    negativeModal.style.display = "flex";
+                    primeiraGirada = false;
+                } else {
+                    // Segunda girada sempre mostra vitória de 5.000 Meticais
+                    const victorySom = document.getElementById("victorySom");
+                    victorySom.currentTime = 0;
+                    victorySom.play().catch(e => console.log("Erro ao tocar som de vitória:", e));
+
+                    if (typeof confetti !== "undefined") {
+                        confetti({
+                            particleCount: 100,
+                            spread: 70,
+                            origin: { y: 0.6 }
+                        });
+                    }
+                    
+                    const victoryModal = document.getElementById("victoryModal");
+                    victoryModal.style.display = "flex";
+                }
+                
+                girando = false;
+                button.classList.remove("spinning");
+                
+                if (tentativas > 0 && primeiraGirada === false) {
+                    button.textContent = "SEM TENTATIVAS";
+                    button.disabled = true;
+                } else if (tentativas > 0) {
+                    button.textContent = `🎲 GIRAR (${tentativas} restante${tentativas > 1 ? "s" : ""})`;
+                } else {
+                    button.textContent = "SEM TENTATIVAS";
+                    button.disabled = true;
+                }
+            }, 4000); // Duração da animação
+        }
+
+        function copiarMensagem() {
+            const mensagem = "🎰 Gire a roleta e ganhe até 10.000 Meticais grátis! Não perca essa oportunidade incrível! 🎯";
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(mensagem).then(() => {
+                    alert("Mensagem copiada! Cole onde quiser compartilhar.");
+                });
+            } else {
+                // Fallback para navegadores mais antigos
+                const textArea = document.createElement("textarea");
+                textArea.value = mensagem;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                alert("Mensagem copiada! Cole onde quiser compartilhar.");
+            }
+        }
+
+        function girarNovamente() {
+            document.getElementById("negativeResultModal").style.display = "none";
+            girarRoleta();
+        }
+        
+        function registrarAgora() {
+            // Aqui você pode adicionar o link para a plataforma de registro
+            window.open("https://apostasdemoz.site/", "_blank");
+        }
+        
+        // Mostrar o body após carregar
+        document.addEventListener("DOMContentLoaded", function() {
+            document.body.style.display = "block";
+        });
+    </script>
+</body>
+</html>
+
+
+
+<!-- Modal de Resultado Negativo -->
+<div id="negativeResultModal" class="modal">
+    <div class="modal-background"></div>
+    <div class="modal-content has-text-centered">
+        <div class="box">
+            <p class="title is-4">🎉 Resultado 🎉</p>
+            <p class="subtitle is-5 has-text-danger">❌ Não foi dessa vez!</p>
+            <p id="negativeMessage" class="mb-4">Você tem mais 1 chance. Clique no botão abaixo e gire novamente!</p>
+            <button class="button is-warning is-large" onclick="girarNovamente()">🔄 Girar Novamente</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Vitória -->
+<div id="victoryModal" class="modal">
+    <div class="modal-background"></div>
+    <div class="modal-content has-text-centered">
+        <div class="box">
+            <p class="title is-4">🎉 Resultado 🎉</p>
+            <p class="subtitle is-5 has-text-success">😊 Parabéns! Você ganhou <strong>5.000 Meticais!</strong></p>
+            <div class="content">
+                <p><strong>Para receber, registre-se na plataforma clicando no botão abaixo e deposite 1 ou 5 Meticais para que possamos confirmar seu número e enviar o valor.</strong></p>
+                <p style="background-color: #fff3cd; padding: 10px; border-radius: 5px; border-left: 4px solid #ffc107;">
+                    ⚠️ <strong>O prêmio só será entregue para quem criar uma nova conta na plataforma.</strong>
+                </p>
+                <p><strong>Se já possui uma conta, é necessário criar uma nova para receber o valor na sua carteira móvel!</strong></p>
+            </div>
+            <button class="button is-warning is-large" onclick="registrarAgora()">💰 REGISTRE-SE AGORA!</button>
+        </div>
+    </div>
+</div>
+
+
